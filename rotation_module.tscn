@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://cjjkm0v7n3rgf"]
+
+[ext_resource type="Texture2D" uid="uid://iuu0ir8k7yc6" path="res://icon.svg" id="1_3tqfq"]
+[ext_resource type="Material" uid="uid://d2gtoqr8yk21l" path="res://ClayMaterial.tres" id="1_ovrgp"]
+[ext_resource type="Script" uid="uid://dyg584pi4uuay" path="res://rotation_module.gd" id="2_l6nox"]
+[ext_resource type="Texture2D" uid="uid://bdeor0xnq0kcg" path="res://Sprites/crank.png" id="2_wy53y"]
+[ext_resource type="PackedScene" uid="uid://bicf4uv3v2f0n" path="res://connector.tscn" id="3_l6nox"]
+[ext_resource type="Script" uid="uid://dmulht15ayqa4" path="res://line.gd" id="3_xw1vd"]
+[ext_resource type="Gradient" uid="uid://dak88j6ekx0ye" path="res://bolotni_gradient.tres" id="4_gfdw8"]
+[ext_resource type="Texture2D" uid="uid://10kk5swq7kaj" path="res://Sprites/crankcrank.png" id="7_rt8vs"]
+
+[sub_resource type="Curve" id="Curve_1hs15"]
+_data = [Vector2(0.4226804, 1), 0.0, 0.0, 0, 0, Vector2(0.6340207, 0.5617978), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="RotationModule" type="Sprite2D" unique_id=728159251 node_paths=PackedStringArray("connector", "wire")]
+material = ExtResource("1_ovrgp")
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_wy53y")
+script = ExtResource("2_l6nox")
+connector = NodePath("Connector")
+wire = NodePath("Connector/Line2D")
+movespeed = 4
+
+[node name="line" type="Line2D" parent="." unique_id=741130632]
+visible = false
+position = Vector2(-7.6293945e-06, 0)
+scale = Vector2(0.9999999, 0.9999999)
+points = PackedVector2Array(925.5382, -183.74756, 0, 0)
+width = 100.0
+width_curve = SubResource("Curve_1hs15")
+gradient = ExtResource("4_gfdw8")
+script = ExtResource("3_xw1vd")
+
+[node name="Crank" type="Sprite2D" parent="." unique_id=287725143]
+self_modulate = Color(1, 1, 1, 0)
+use_parent_material = true
+position = Vector2(0, 2.2705035)
+scale = Vector2(1.1574867, 4.2501464)
+texture = ExtResource("1_3tqfq")
+offset = Vector2(0, -60)
+
+[node name="Sprite2D" type="Sprite2D" parent="Crank" unique_id=1051276965]
+use_parent_material = true
+position = Vector2(-5.75856, -72.688576)
+rotation = -1.5707964
+scale = Vector2(0.14481692, 0.47961226)
+texture = ExtResource("7_rt8vs")
+
+[node name="UpperKnob" type="Sprite2D" parent="Crank" unique_id=1507430842]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(8, -113.29361)
+scale = Vector2(1.2187504, 0.32014325)
+texture = ExtResource("1_3tqfq")
+
+[node name="Button" type="Button" parent="Crank" unique_id=1486212674]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = -80.0
+offset_top = -138.34897
+offset_right = 96.30759
+offset_bottom = -89.32767
+
+[node name="Label" type="Label" parent="." unique_id=172244023]
+offset_left = -61.303764
+offset_top = -88.54988
+offset_right = -21.303764
+offset_bottom = -65.54988
+text = "145"
+
+[node name="Connector" parent="." unique_id=405840664 instance=ExtResource("3_l6nox")]
+use_parent_material = true
+offset_left = 606.66797
+offset_top = -146.66667
+offset_right = 634.3501
+offset_bottom = -120.5558
+scale = Vector2(10.837299, 10.837299)
+
+[node name="Line2D" parent="Connector" index="0" unique_id=326680147]
+position = Vector2(5.1086493, -3.973391)
+points = PackedVector2Array(1.2487793, 3.178711, 4.76807, 2.9516602)
+width = 10.0
+
+[connection signal="button_down" from="Crank/Button" to="." method="_on_button_button_down"]
+[connection signal="button_up" from="Crank/Button" to="." method="_on_button_button_up"]
+[connection signal="pressed" from="Connector" to="." method="_on_connector_pressed"]
+
+[editable path="Connector"]

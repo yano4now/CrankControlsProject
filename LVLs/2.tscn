@@ -1,0 +1,1354 @@
+[gd_scene format=3 uid="uid://b7uwtchrawmjy"]
+
+[ext_resource type="Script" uid="uid://bdudx3kigye86" path="res://killbox.gd" id="1_bdld7"]
+[ext_resource type="Texture2D" uid="uid://c7eftvi1p03cr" path="res://Sprites/saws.png" id="2_ddspj"]
+[ext_resource type="Script" uid="uid://c8gvjbbegas3r" path="res://player.gd" id="3_6ht5e"]
+[ext_resource type="Texture2D" uid="uid://cbtpf8afmk8iw" path="res://Sprites/mainchar.png" id="4_bvfcs"]
+[ext_resource type="Script" uid="uid://cnh7rnk36kreu" path="res://platform.gd" id="5_jovvx"]
+[ext_resource type="Material" uid="uid://d2gtoqr8yk21l" path="res://ClayMaterial.tres" id="6_ucypc"]
+[ext_resource type="Texture2D" uid="uid://cjurg3xk22bwc" path="res://Sprites/crate.png" id="7_r5h2w"]
+[ext_resource type="Script" uid="uid://chr8a0k41o31g" path="res://exit.gd" id="8_a5pw0"]
+[ext_resource type="Texture2D" uid="uid://db74ejiw3q41" path="res://Sprites/Doodles/liana.png" id="8_bvfcs"]
+[ext_resource type="Texture2D" uid="uid://kv5kd4e5q63m" path="res://Sprites/Doodles/s5.png" id="9_jovvx"]
+[ext_resource type="Texture2D" uid="uid://42q7cmknvc2d" path="res://Sprites/thedoor.png" id="9_yonjh"]
+[ext_resource type="Script" uid="uid://xl6e55ivrxpe" path="res://list.gd" id="10_5inqg"]
+[ext_resource type="Texture2D" uid="uid://cplk3ai3bdabj" path="res://Sprites/Doodles/s6.png" id="10_ucypc"]
+[ext_resource type="Texture2D" uid="uid://iuu0ir8k7yc6" path="res://icon.svg" id="11_qg8wl"]
+[ext_resource type="Texture2D" uid="uid://8qbo3xpqb1s4" path="res://Sprites/pencil.png" id="12_hmcfc"]
+[ext_resource type="Texture2D" uid="uid://cf42qr1tfqngx" path="res://Sprites/penciloutline.png" id="13_8e524"]
+[ext_resource type="Script" uid="uid://bppvn66ldlyb6" path="res://messages.gd" id="14_x1vmh"]
+[ext_resource type="Texture2D" uid="uid://duwtbdhrpirgg" path="res://papekra.png" id="15_a4y6y"]
+[ext_resource type="Script" uid="uid://bd4t7dtekumuc" path="res://transition.gd" id="16_7fmmm"]
+[ext_resource type="PackedScene" uid="uid://dncwna50q1g2j" path="res://3.tscn" id="17_bdld7"]
+[ext_resource type="Texture2D" uid="uid://bdc2ifyc6tpnt" path="res://Sprites/ciferblat.png" id="18_wm7fy"]
+[ext_resource type="Texture2D" uid="uid://brxv3hiw2c5fu" path="res://Sprites/circle.png" id="19_8wtdw"]
+[ext_resource type="Texture2D" uid="uid://bt455tg2kaaft" path="res://Sprites/arrow.png" id="20_3fsa7"]
+[ext_resource type="FontFile" uid="uid://dg8r7vn4wfn5q" path="res://PlastilineCat_2026-12-13_1235-Liga-Regular.ttf" id="21_60dbd"]
+[ext_resource type="Texture2D" uid="uid://tfbsrn6dxn0a" path="res://Sprites/backgroyun.png" id="22_2s1bq"]
+[ext_resource type="Script" uid="uid://b7twtl5w45aae" path="res://flashlight.gd" id="23_nf4a6"]
+[ext_resource type="Texture2D" uid="uid://b7y7sbv8bavxs" path="res://Sprites/horizontalmodule.png" id="24_xqd2b"]
+[ext_resource type="Script" uid="uid://bcinwosi6lv54" path="res://x_module.gd" id="25_xmylu"]
+[ext_resource type="Texture2D" uid="uid://bdovj2fml6i1b" path="res://Sprites/slider.png" id="26_olkuc"]
+[ext_resource type="Gradient" uid="uid://dak88j6ekx0ye" path="res://bolotni_gradient.tres" id="27_lij51"]
+[ext_resource type="PackedScene" uid="uid://bicf4uv3v2f0n" path="res://connector.tscn" id="28_kprv3"]
+[ext_resource type="Script" uid="uid://b8pq0yx371sts" path="res://y_module.gd" id="29_5hayp"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_h3f5w"]
+friction = 0.3
+absorbent = true
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lkt3b"]
+radius = 90.04999
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5ni4q"]
+radius = 65.192024
+
+[sub_resource type="Shader" id="Shader_sx5s1"]
+code = "shader_type canvas_item;
+
+uniform sampler2D noise_tex : repeat_enable;
+uniform float strength : hint_range(0.0, 0.1) = 0.001;
+uniform float fps : hint_range(1.0, 30.0) = 8.0;
+uniform float scale : hint_range(0.1, 10.0) = 3;
+
+void fragment() {
+	float stepped_time = floor(TIME * fps) / fps;
+	vec2 noise_uv = UV * scale + vec2(stepped_time * 1.37, stepped_time * 2.13);
+	vec2 offset = texture(noise_tex, noise_uv).rg - 0.5;
+	
+	COLOR = texture(TEXTURE, UV + offset * strength);
+}
+"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_j14tx"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_knmng"]
+noise = SubResource("FastNoiseLite_j14tx")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_knmng"]
+shader = SubResource("Shader_sx5s1")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_knmng")
+shader_parameter/strength = 0.0190000009025
+shader_parameter/fps = 8.0000003325
+shader_parameter/scale = 1.4930000676576198
+
+[sub_resource type="Animation" id="Animation_knmng"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_sx5s1"]
+resource_name = "spin"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(0.36602154, 4.594793, 0.36602154),
+"update": 0,
+"values": [0.0, 3.141592653589793, 6.283185307179586]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lkt3b"]
+_data = {
+&"RESET": SubResource("Animation_knmng"),
+&"spin": SubResource("Animation_sx5s1")
+}
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_uqens"]
+
+[sub_resource type="Shader" id="Shader_67dyb"]
+code = "shader_type canvas_item;
+
+uniform sampler2D noise_tex : repeat_enable;
+uniform float strength : hint_range(0.0, 0.1) = 0.001;
+uniform float fps : hint_range(1.0, 30.0) = 8.0;
+uniform float scale : hint_range(0.1, 10.0) = 3;
+
+void fragment() {
+	float stepped_time = floor(TIME * fps) / fps;
+	vec2 noise_uv = UV * scale + vec2(stepped_time * 1.37, stepped_time * 2.13);
+	vec2 offset = texture(noise_tex, noise_uv).rg - 0.5;
+	
+	COLOR = texture(TEXTURE, UV + offset * strength);
+}
+"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_67dyb"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_67dyb"]
+noise = SubResource("FastNoiseLite_67dyb")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h681u"]
+shader = SubResource("Shader_67dyb")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_67dyb")
+shader_parameter/strength = 0.02000000095
+shader_parameter/fps = 8.0000003325
+shader_parameter/scale = 3.0000001392401203
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3xd07"]
+size = Vector2(249.99998, 206.66666)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8y2k3"]
+friction = 0.3
+absorbent = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b5fbo"]
+size = Vector2(411, 74.5)
+
+[sub_resource type="Gradient" id="Gradient_sx5s1"]
+offsets = PackedFloat32Array(0, 0.49358973, 1)
+colors = PackedColorArray(0.50140655, 0.5014065, 0.5014065, 1, 1, 1, 1, 1, 0.5019608, 0.5019608, 0.5019608, 1)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_80ko1"]
+friction = 0.3
+absorbent = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_67dyb"]
+size = Vector2(143, 172)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_24kvk"]
+size = Vector2(103, 138)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5jfo4"]
+friction = 0.3
+absorbent = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vm637"]
+size = Vector2(7212, 61)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6fhyq"]
+size = Vector2(992, 52)
+
+[sub_resource type="Shader" id="Shader_80ko1"]
+code = "shader_type canvas_item;
+
+uniform sampler2D noise_tex : repeat_enable;
+uniform float strength : hint_range(0.0, 0.1) = 0.001;
+uniform float fps : hint_range(1.0, 30.0) = 8.0;
+uniform float scale : hint_range(0.1, 10.0) = 3;
+
+void fragment() {
+	float stepped_time = floor(TIME * fps) / fps;
+	vec2 noise_uv = UV * scale + vec2(stepped_time * 1.37, stepped_time * 2.13);
+	vec2 offset = texture(noise_tex, noise_uv).rg - 0.5;
+	
+	COLOR = texture(TEXTURE, UV + offset * strength);
+}
+"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_j5v2v"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_mj61q"]
+noise = SubResource("FastNoiseLite_j5v2v")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oy8qm"]
+shader = SubResource("Shader_80ko1")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_mj61q")
+shader_parameter/strength = 0.010000000475
+shader_parameter/fps = 8.0000003325
+shader_parameter/scale = 3.0
+
+[sub_resource type="Animation" id="Animation_oy8qm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("THECrank/Arrow:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [3.0219164]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("THECrank:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1454.0001, 894.00006)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("THECrank:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.3, 0.3)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("THECrank:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Level_Number:self_modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Level_Number:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_sw1xi"]
+resource_name = "end"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(2.8284266, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_80ko1"]
+resource_name = "start_easy"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1.1, 2),
+"transitions": PackedFloat32Array(2.1435478, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("THECrank/Arrow:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.19999999, 0.3, 0.43333334),
+"transitions": PackedFloat32Array(2.9281707, 1, 0.3186403, 1),
+"update": 0,
+"values": [3.0219164, 3.7402405870238473, 3.3720932, 3.6315284]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("THECrank:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.22, 0.46666667, 0.98),
+"transitions": PackedFloat32Array(1, 1, 2.9281716, 1),
+"update": 0,
+"values": [Vector2(1454.0001, 3181.9404), Vector2(1454.0001, 991.0128), Vector2(1454.0001, 894.00006), Vector2(4000, 894)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("THECrank:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.46666667, 0.98),
+"transitions": PackedFloat32Array(1, 2.9281716, 1),
+"update": 0,
+"values": [Vector2(0.3, 0.3), Vector2(0.3, 0.3), Vector2(0.19117506, 0.19117506)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("THECrank:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1.46, 1.6333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Level_Number:self_modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.39666668, 0.46666667, 1.55, 1.98),
+"transitions": PackedFloat32Array(1, 1, 1, 0.13869628, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.14193547), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Level_Number:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.36, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+
+[sub_resource type="Animation" id="Animation_uqens"]
+resource_name = "start_finale"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(4.0666666, 4.9666667),
+"transitions": PackedFloat32Array(2.1435478, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("THECrank/Arrow:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.33, 0.57666665, 0.76, 1.2, 1.4533333, 1.6, 1.7),
+"transitions": PackedFloat32Array(0.36602116, 3.0314326, 1, 0.25000006, 2.6390157, 1, 1, 1),
+"update": 0,
+"values": [3.0219164, 2.204422, 5.122196, 9.637062, 12.038219, 14.398623, 13.684076, 13.9683895]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("THECrank:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.22, 3.1333334, 3.9466667),
+"transitions": PackedFloat32Array(0.26794344, 3.8637452, 2.9281716, 1),
+"update": 0,
+"values": [Vector2(1454.0001, 3048.192), Vector2(1454.0001, 947.70374), Vector2(1454.0001, 894.00006), Vector2(4000, 894)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("THECrank:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 3.1333334, 3.9466667),
+"transitions": PackedFloat32Array(1, 2.9281716, 1),
+"update": 0,
+"values": [Vector2(0.3, 0.3), Vector2(0.3, 0.3), Vector2(0.19117506, 0.19117506)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("THECrank:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(4.4266667, 4.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Level_Number:self_modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.043333367, 0.26333335, 0.33333334, 4.5166664, 4.9466667),
+"transitions": PackedFloat32Array(1, 1, 1, 0.13869628, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.14193547), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_tcsqq"]
+resource_name = "start_hard"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1.1, 2),
+"transitions": PackedFloat32Array(2.1435478, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("THECrank/Arrow:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.19999999, 0.3, 0.4333),
+"transitions": PackedFloat32Array(2.9281707, 1, 0.3186403, 1),
+"update": 0,
+"values": [3.0219164, 6.065019150680295, 5.466371217246241, 5.621705520673736]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("THECrank:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.22, 0.46666667, 0.98),
+"transitions": PackedFloat32Array(1, 1, 2.9281716, 1),
+"update": 0,
+"values": [Vector2(1454.0001, 2895.3364), Vector2(1454.0001, 980.82227), Vector2(1454.0001, 894.00006), Vector2(4000, 894)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("THECrank:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.46666667, 0.98),
+"transitions": PackedFloat32Array(1, 2.9281716, 1),
+"update": 0,
+"values": [Vector2(0.3, 0.3), Vector2(0.3, 0.3), Vector2(0.19117506, 0.19117506)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("THECrank:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1.46, 1.6333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Level_Number:self_modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.55, 1.98),
+"transitions": PackedFloat32Array(1, 0.13869628, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_28e6d"]
+resource_name = "start_medium"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1.1, 2),
+"transitions": PackedFloat32Array(2.1435478, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("THECrank/Arrow:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.19999999, 0.3, 0.4333),
+"transitions": PackedFloat32Array(2.9281707, 1, 0.3186403, 1),
+"update": 0,
+"values": [3.0219164, 4.742059577668594, 4.143411644234538, 4.630358505540955]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("THECrank:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.22, 0.46666667, 0.98),
+"transitions": PackedFloat32Array(1, 1, 2.9281716, 1),
+"update": 0,
+"values": [Vector2(1454.0001, 2883.8723), Vector2(1454.0001, 929.8704), Vector2(1454.0001, 894.00006), Vector2(4000, 894)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("THECrank:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.46666667, 0.98),
+"transitions": PackedFloat32Array(1, 2.9281716, 1),
+"update": 0,
+"values": [Vector2(0.3, 0.3), Vector2(0.3, 0.3), Vector2(0.19117506, 0.19117506)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("THECrank:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1.46, 1.6333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Level_Number:self_modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.55, 1.98),
+"transitions": PackedFloat32Array(1, 0.13869628, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sw1xi"]
+_data = {
+&"RESET": SubResource("Animation_oy8qm"),
+&"end": SubResource("Animation_sw1xi"),
+&"start_easy": SubResource("Animation_80ko1"),
+&"start_finale": SubResource("Animation_uqens"),
+&"start_hard": SubResource("Animation_tcsqq"),
+&"start_medium": SubResource("Animation_28e6d")
+}
+
+[sub_resource type="Shader" id="Shader_cou3c"]
+code = "shader_type canvas_item;
+
+uniform sampler2D noise_tex : repeat_enable;
+uniform float strength : hint_range(0.0, 0.1) = 0.001;
+uniform float fps : hint_range(1.0, 30.0) = 8.0;
+uniform float scale : hint_range(0.1, 10.0) = 3;
+
+void fragment() {
+	float stepped_time = floor(TIME * fps) / fps;
+	vec2 noise_uv = UV * scale + vec2(stepped_time * 1.37, stepped_time * 2.13);
+	vec2 offset = texture(noise_tex, noise_uv).rg - 0.5;
+	
+	COLOR = texture(TEXTURE, UV + offset * strength);
+}
+"
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_obmqa"]
+noise = SubResource("FastNoiseLite_67dyb")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kea01"]
+shader = SubResource("Shader_cou3c")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_obmqa")
+shader_parameter/strength = 0.006000000285
+shader_parameter/fps = 8.0000003325
+shader_parameter/scale = 6.300000295990119
+
+[sub_resource type="Shader" id="Shader_y8owx"]
+code = "shader_type canvas_item;
+
+uniform sampler2D noise_tex : repeat_enable;
+uniform float strength : hint_range(0.0, 0.1) = 0.001;
+uniform float fps : hint_range(1.0, 30.0) = 8.0;
+uniform float scale : hint_range(0.1, 10.0) = 3;
+
+void fragment() {
+	float stepped_time = floor(TIME * fps) / fps;
+	vec2 noise_uv = UV * scale + vec2(stepped_time * 1.37, stepped_time * 2.13);
+	vec2 offset = texture(noise_tex, noise_uv).rg - 0.5;
+	
+	COLOR = texture(TEXTURE, UV + offset * strength);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uqens"]
+shader = SubResource("Shader_y8owx")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_obmqa")
+shader_parameter/strength = 0.014000000665
+shader_parameter/fps = 8.0000003325
+shader_parameter/scale = 4.65000021761512
+
+[sub_resource type="Shader" id="Shader_jvysm"]
+code = "shader_type canvas_item;
+
+uniform sampler2D noise_tex : repeat_enable;
+uniform float strength : hint_range(0.0, 0.1) = 0.001;
+uniform float fps : hint_range(1.0, 30.0) = 8.0;
+uniform float scale : hint_range(0.1, 10.0) = 3;
+
+void fragment() {
+	float stepped_time = floor(TIME * fps) / fps;
+	vec2 noise_uv = UV * scale + vec2(stepped_time * 1.37, stepped_time * 2.13);
+	vec2 offset = texture(noise_tex, noise_uv).rg - 0.5;
+	
+	COLOR = texture(TEXTURE, UV + offset * strength);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j14tx"]
+shader = SubResource("Shader_jvysm")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_obmqa")
+shader_parameter/strength = 0.018000000855
+shader_parameter/fps = 8.0000003325
+shader_parameter/scale = 4.07600019035012
+
+[sub_resource type="Gradient" id="Gradient_3iu0a"]
+offsets = PackedFloat32Array(0.01875, 0.15, 0.4125)
+colors = PackedColorArray(1, 1, 1, 1, 0.42982453, 0.42982453, 0.42982453, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_uwnyc"]
+gradient = SubResource("Gradient_3iu0a")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_q0md0"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.42982453, 0.42982453, 0.42982453, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2bmc1"]
+gradient = SubResource("Gradient_q0md0")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_lkt3b"]
+offsets = PackedFloat32Array(0.2, 0.5875, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.3203125, 0.3203125, 0.3203125, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sx5s1"]
+gradient = SubResource("Gradient_lkt3b")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.8660714, 0.15178572)
+
+[sub_resource type="Shader" id="Shader_3iu0a"]
+code = "shader_type canvas_item;
+
+uniform sampler2D noise_tex : repeat_enable;
+uniform float strength : hint_range(0.0, 0.1) = 0.001;
+uniform float fps : hint_range(1.0, 30.0) = 8.0;
+uniform float scale : hint_range(0.1, 10.0) = 3;
+
+void fragment() {
+	float stepped_time = floor(TIME * fps) / fps;
+	vec2 noise_uv = UV * scale + vec2(stepped_time * 1.37, stepped_time * 2.13);
+	vec2 offset = texture(noise_tex, noise_uv).rg - 0.5;
+	COLOR *= texture(TEXTURE, UV + offset * strength);
+}
+"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_brqvf"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_amgso"]
+noise = SubResource("FastNoiseLite_brqvf")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_obmqa"]
+shader = SubResource("Shader_3iu0a")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_amgso")
+shader_parameter/strength = 0.02700000128249999
+shader_parameter/fps = 8.0000003325
+shader_parameter/scale = 1.7030000776326202
+
+[sub_resource type="Curve" id="Curve_uqens"]
+_data = [Vector2(0.4226804, 1), 0.0, 0.0, 0, 0, Vector2(0.6340207, 0.5617978), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Shader" id="Shader_q0md0"]
+code = "shader_type canvas_item;
+
+uniform sampler2D noise_tex : repeat_enable;
+uniform float strength : hint_range(0.0, 0.1) = 0.001;
+uniform float fps : hint_range(1.0, 30.0) = 8.0;
+uniform float scale : hint_range(0.1, 10.0) = 3;
+
+void fragment() {
+	float stepped_time = floor(TIME * fps) / fps;
+	vec2 noise_uv = UV * scale + vec2(stepped_time * 1.37, stepped_time * 2.13);
+	vec2 offset = texture(noise_tex, noise_uv).rg - 0.5;
+	COLOR *= texture(TEXTURE, UV + offset * strength);
+}
+"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2kqh1"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_x0tph"]
+noise = SubResource("FastNoiseLite_2kqh1")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y8owx"]
+shader = SubResource("Shader_q0md0")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_x0tph")
+shader_parameter/strength = 0.0490000023275
+shader_parameter/fps = 8.0000003325
+shader_parameter/scale = 0.95000004186512
+
+[sub_resource type="Curve" id="Curve_j14tx"]
+_data = [Vector2(0.4226804, 1), 0.0, 0.0, 0, 0, Vector2(0.6340207, 0.5617978), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Prototype" type="Node2D" unique_id=1316998944]
+
+[node name="Saw" type="Node2D" parent="." unique_id=161230404]
+position = Vector2(572, 94)
+
+[node name="Saw" type="RigidBody2D" parent="Saw" unique_id=1128415431]
+input_pickable = true
+mass = 1000.0
+physics_material_override = SubResource("PhysicsMaterial_h3f5w")
+gravity_scale = 0.0
+linear_damp = 15.0
+script = ExtResource("1_bdld7")
+type = "killbox"
+
+[node name="Area2D" type="Area2D" parent="Saw/Saw" unique_id=439651770]
+
+[node name="hurt" type="CollisionShape2D" parent="Saw/Saw/Area2D" unique_id=604404917]
+shape = SubResource("CircleShape2D_lkt3b")
+debug_color = Color(0.943194, 9.048581e-06, 0.6049667, 0.41960785)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Saw/Saw" unique_id=651543415]
+z_index = 1
+shape = SubResource("CircleShape2D_5ni4q")
+
+[node name="Sprite2D" type="Sprite2D" parent="Saw/Saw" unique_id=1593321025]
+material = SubResource("ShaderMaterial_knmng")
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_ddspj")
+offset = Vector2(0, 10)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Saw/Saw/Sprite2D" unique_id=36067765]
+libraries/ = SubResource("AnimationLibrary_lkt3b")
+autoplay = &"spin"
+speed_scale = 2.0
+
+[node name="Player_Origin" type="Node2D" parent="." unique_id=1350808051]
+position = Vector2(389, 60)
+
+[node name="player" type="RigidBody2D" parent="Player_Origin" unique_id=1727898425 groups=["player"]]
+z_index = 6
+z_as_relative = false
+position = Vector2(189, 200)
+input_pickable = true
+physics_material_override = SubResource("PhysicsMaterial_uqens")
+gravity_scale = 2.0
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp = 2.029
+script = ExtResource("3_6ht5e")
+torque_mult = 4
+banlist = Array[String](["Horizontal Module", "Vertical Module"])
+
+[node name="Sprite2D" type="Sprite2D" parent="Player_Origin/player" unique_id=1296096995]
+material = SubResource("ShaderMaterial_h681u")
+scale = Vector2(0.03219401, 0.03219401)
+texture = ExtResource("4_bvfcs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player_Origin/player" unique_id=797548550]
+position = Vector2(-0.5, -6)
+scale = Vector2(0.3, 0.3)
+shape = SubResource("RectangleShape2D_3xd07")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=92911808]
+position = Vector2(1146, 35)
+zoom = Vector2(0.5, 0.5)
+
+[node name="Platform_Origin" type="Node2D" parent="." unique_id=1532684786]
+position = Vector2(582, 351)
+
+[node name="Platform" type="RigidBody2D" parent="Platform_Origin" unique_id=29456076]
+input_pickable = true
+mass = 1000.0
+physics_material_override = SubResource("PhysicsMaterial_8y2k3")
+gravity_scale = 0.0
+contact_monitor = true
+max_contacts_reported = 4
+linear_damp = 15.0
+angular_damp = 15.0
+script = ExtResource("5_jovvx")
+type = "platform"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform_Origin/Platform" unique_id=738707922]
+shape = SubResource("RectangleShape2D_b5fbo")
+
+[node name="Crates" type="Line2D" parent="Platform_Origin/Platform" unique_id=1545570378]
+z_index = 10
+z_as_relative = false
+texture_repeat = 3
+material = ExtResource("6_ucypc")
+position = Vector2(445, -11)
+points = PackedVector2Array(-648, 7, -435, 17, -242, 10)
+width = 110.0
+gradient = SubResource("Gradient_sx5s1")
+texture = ExtResource("7_r5h2w")
+texture_mode = 1
+joint_mode = 1
+
+[node name="Liana" type="Sprite2D" parent="Platform_Origin/Platform/Crates" unique_id=738069517]
+z_index = -1
+use_parent_material = true
+position = Vector2(-297, 22)
+rotation = -0.4604413
+scale = Vector2(0.08333332, 0.08333333)
+texture = ExtResource("8_bvfcs")
+
+[node name="Liana2" type="Sprite2D" parent="Platform_Origin/Platform/Crates" unique_id=204312260]
+use_parent_material = true
+position = Vector2(-624, 1.9999695)
+rotation = -3.1107106
+scale = Vector2(0.08333332, 0.08333333)
+texture = ExtResource("8_bvfcs")
+
+[node name="S5" type="Sprite2D" parent="Platform_Origin/Platform/Crates" unique_id=881050341]
+z_index = -1
+use_parent_material = true
+position = Vector2(-532, 10)
+rotation = 0.32836175
+scale = Vector2(0.06837041, 0.0683704)
+texture = ExtResource("9_jovvx")
+
+[node name="S6" type="Sprite2D" parent="Platform_Origin/Platform/Crates" unique_id=350570372]
+z_index = -1
+use_parent_material = true
+position = Vector2(-367, 18)
+rotation = 0.08141027
+scale = Vector2(0.09693537, 0.09693536)
+texture = ExtResource("10_ucypc")
+
+[node name="Exit" type="Node2D" parent="." unique_id=1808746497]
+position = Vector2(571, -135)
+
+[node name="Exit" type="RigidBody2D" parent="Exit" unique_id=760751313]
+input_pickable = true
+mass = 1000.0
+physics_material_override = SubResource("PhysicsMaterial_80ko1")
+gravity_scale = 0.0
+linear_damp = 15.0
+constant_torque = 35.0
+script = ExtResource("8_a5pw0")
+
+[node name="Area2D" type="Area2D" parent="Exit/Exit" unique_id=1805242119]
+collision_layer = 2
+
+[node name="exit" type="CollisionShape2D" parent="Exit/Exit/Area2D" unique_id=1389504388]
+position = Vector2(0.5, 4)
+shape = SubResource("RectangleShape2D_67dyb")
+debug_color = Color(0.54186034, 0.18562773, 0.0014085945, 0.41960785)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exit/Exit" unique_id=660890782]
+z_index = 1
+position = Vector2(-1.5, 2)
+shape = SubResource("RectangleShape2D_24kvk")
+
+[node name="Sprite2D" type="Sprite2D" parent="Exit/Exit" unique_id=554512590]
+material = ExtResource("6_ucypc")
+position = Vector2(-27, 6)
+scale = Vector2(0.06390471, 0.0639047)
+skew = -0.05759597
+texture = ExtResource("9_yonjh")
+region_enabled = true
+region_rect = Rect2(0, 112.71228, 3308.7664, 2946.0488)
+
+[node name="KillBox2" type="Node2D" parent="." unique_id=1079302034]
+position = Vector2(481, 742)
+
+[node name="Killbox" type="RigidBody2D" parent="KillBox2" unique_id=675172107]
+input_pickable = true
+mass = 1000.0
+physics_material_override = SubResource("PhysicsMaterial_5jfo4")
+gravity_scale = 0.0
+lock_rotation = true
+linear_damp = 15.0
+constant_torque = 35.0
+script = ExtResource("1_bdld7")
+kill_time = 0.5
+type = "killbox"
+
+[node name="Area2D" type="Area2D" parent="KillBox2/Killbox" unique_id=380636136]
+
+[node name="hurt" type="CollisionShape2D" parent="KillBox2/Killbox/Area2D" unique_id=612265503]
+position = Vector2(935, 453)
+shape = SubResource("RectangleShape2D_vm637")
+debug_color = Color(0.943194, 9.048581e-06, 0.6049667, 0.41960785)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillBox2/Killbox" unique_id=431832747]
+position = Vector2(-1480, -694)
+shape = SubResource("RectangleShape2D_6fhyq")
+disabled = true
+
+[node name="List" type="ColorRect" parent="." unique_id=1119190817]
+unique_name_in_owner = true
+self_modulate = Color(1, 1, 1, 0)
+offset_left = 1582.0
+offset_top = 57.00003
+offset_right = 1794.5339
+offset_bottom = 423.00003
+scale = Vector2(2.4333067, 2.4333067)
+script = ExtResource("10_5inqg")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="List" unique_id=297033573]
+layout_mode = 0
+offset_left = 6.986328
+offset_top = -2.0548296
+offset_right = 251.98633
+offset_bottom = 363.94516
+
+[node name="Holder" type="Sprite2D" parent="List" unique_id=2105564196]
+self_modulate = Color(18.892157, 18.892157, 0, 0)
+position = Vector2(-89.52275, 212.39565)
+scale = Vector2(0.046, 0.046)
+texture = ExtResource("11_qg8wl")
+
+[node name="Button" type="Button" parent="List" unique_id=1355082129]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = -119.590355
+offset_top = 109.72722
+offset_right = -59.178734
+offset_bottom = 318.49664
+
+[node name="Cursor" type="Node2D" parent="List" unique_id=171408959]
+position = Vector2(-89.52276, 212.39566)
+rotation = 1.5707964
+
+[node name="where_to_go" type="Node2D" parent="List/Cursor" unique_id=2080713113]
+position = Vector2(81.03217, -27.237837)
+rotation = -0.2999928
+scale = Vector2(0.046022493, 0.046022493)
+skew = 0.14486232
+
+[node name="cosmetic" type="Sprite2D" parent="List/Cursor" unique_id=1310477543]
+z_index = 21
+z_as_relative = false
+material = SubResource("ShaderMaterial_oy8qm")
+scale = Vector2(0.046022493, 0.046022493)
+skew = 0.14486232
+texture = ExtResource("12_hmcfc")
+
+[node name="outline" type="Sprite2D" parent="List" unique_id=119155820]
+visible = false
+z_index = -1
+material = SubResource("ShaderMaterial_oy8qm")
+position = Vector2(-88.357124, 215.34486)
+rotation = 1.5707964
+scale = Vector2(0.06517964, 0.06517964)
+skew = 0.1448623
+texture = ExtResource("13_8e524")
+
+[node name="messages" type="VBoxContainer" parent="." unique_id=977587663]
+unique_name_in_owner = true
+offset_left = 187.0
+offset_top = -585.0
+offset_right = 2186.0
+offset_bottom = 126.0
+mouse_filter = 2
+script = ExtResource("14_x1vmh")
+metadata/_edit_use_anchors_ = true
+metadata/_edit_lock_ = true
+
+[node name="Papekra" type="Sprite2D" parent="." unique_id=902752171]
+modulate = Color(18.892157, 18.892157, 18.892157, 1)
+z_index = -1
+material = ExtResource("6_ucypc")
+position = Vector2(1742.5, 142.84375)
+scale = Vector2(0.34650734, 0.4933364)
+texture = ExtResource("15_a4y6y")
+
+[node name="Papekra2" type="Sprite2D" parent="Papekra" unique_id=621059740]
+self_modulate = Color(1, 1, 1, 0.27058825)
+material = ExtResource("6_ucypc")
+position = Vector2(7.2148542, 2.3437355)
+texture = ExtResource("15_a4y6y")
+
+[node name="Papekra3" type="Sprite2D" parent="Papekra" unique_id=1841359350]
+self_modulate = Color(1, 1, 1, 0.27058825)
+z_index = 2
+material = ExtResource("6_ucypc")
+position = Vector2(-30.30239, -9.818352)
+texture = ExtResource("15_a4y6y")
+
+[node name="Papekra4" type="Sprite2D" parent="Papekra" unique_id=355974527]
+self_modulate = Color(1, 1, 1, 0.27058825)
+z_index = -3
+material = ExtResource("6_ucypc")
+texture = ExtResource("15_a4y6y")
+
+[node name="Papekra5" type="Sprite2D" parent="Papekra" unique_id=1138184139]
+self_modulate = Color(1, 1, 1, 0.27058825)
+material = ExtResource("6_ucypc")
+texture = ExtResource("15_a4y6y")
+
+[node name="Papekra6" type="Sprite2D" parent="Papekra" unique_id=1623133552]
+z_index = -2
+material = ExtResource("6_ucypc")
+position = Vector2(24.530504, 0.31672102)
+texture = ExtResource("15_a4y6y")
+
+[node name="Papekra7" type="Sprite2D" parent="Papekra" unique_id=372293475]
+material = ExtResource("6_ucypc")
+position = Vector2(-44.732098, -11.845366)
+texture = ExtResource("15_a4y6y")
+
+[node name="Papekra8" type="Sprite2D" parent="Papekra" unique_id=1583593868]
+material = ExtResource("6_ucypc")
+position = Vector2(-44.732098, -11.845366)
+texture = ExtResource("15_a4y6y")
+
+[node name="Papekra9" type="Sprite2D" parent="Papekra" unique_id=1419079453]
+material = ExtResource("6_ucypc")
+position = Vector2(-44.732098, -11.845366)
+texture = ExtResource("15_a4y6y")
+
+[node name="Papekra10" type="Sprite2D" parent="Papekra" unique_id=1089575476]
+material = ExtResource("6_ucypc")
+position = Vector2(-44.732098, -11.845366)
+texture = ExtResource("15_a4y6y")
+
+[node name="Papekra11" type="Sprite2D" parent="Papekra" unique_id=1839355614]
+material = ExtResource("6_ucypc")
+position = Vector2(-44.732098, -11.845366)
+texture = ExtResource("15_a4y6y")
+
+[node name="Papekra17" type="Sprite2D" parent="Papekra" unique_id=1994746255]
+modulate = Color(18.892157, 18.892157, 18.892157, 1)
+position = Vector2(24.530518, -13.87238)
+texture = ExtResource("15_a4y6y")
+
+[node name="Papekra18" type="Sprite2D" parent="Papekra" unique_id=593537689]
+modulate = Color(18.892157, 18.892157, 18.892157, 1)
+position = Vector2(24.530518, -13.87238)
+texture = ExtResource("15_a4y6y")
+
+[node name="Papekra19" type="Sprite2D" parent="Papekra" unique_id=1767179844]
+modulate = Color(18.892157, 18.892157, 18.892157, 1)
+position = Vector2(24.530518, -13.87238)
+texture = ExtResource("15_a4y6y")
+
+[node name="transition" type="ColorRect" parent="." unique_id=786052543]
+z_index = 42
+offset_left = -166.0
+offset_top = -658.0
+offset_right = 3075.8086
+offset_bottom = 1272.0
+scale = Vector2(0.7850556, 0.7850556)
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+script = ExtResource("16_7fmmm")
+next_level = ExtResource("17_bdld7")
+metadata/_edit_lock_ = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="transition" unique_id=2092295475]
+libraries/ = SubResource("AnimationLibrary_sw1xi")
+autoplay = &"start_easy"
+
+[node name="THECrank" type="Node2D" parent="transition" unique_id=477370062]
+z_index = 3
+position = Vector2(1454.0001, 894.00006)
+rotation = -1.5707964
+scale = Vector2(0.3, 0.3)
+
+[node name="Schetchik" type="Sprite2D" parent="transition/THECrank" unique_id=838065227]
+z_index = -1
+material = SubResource("ShaderMaterial_kea01")
+texture = ExtResource("18_wm7fy")
+
+[node name="Circle" type="Sprite2D" parent="transition/THECrank" unique_id=1079380057]
+z_index = 1
+material = SubResource("ShaderMaterial_uqens")
+texture = ExtResource("19_8wtdw")
+
+[node name="Arrow" type="Sprite2D" parent="transition/THECrank" unique_id=1379631553]
+material = SubResource("ShaderMaterial_j14tx")
+position = Vector2(-55, 609.00006)
+rotation = 3.0219164
+scale = Vector2(0.7672526, 0.7672526)
+texture = ExtResource("20_3fsa7")
+offset = Vector2(1400, 150)
+
+[node name="BackLight" type="PointLight2D" parent="transition/THECrank" unique_id=1820373163]
+position = Vector2(-89.99982, 660.0001)
+scale = Vector2(80.60495, 80.60495)
+blend_mode = 2
+texture = SubResource("GradientTexture2D_uwnyc")
+texture_scale = 1.46
+
+[node name="ColorLight" type="PointLight2D" parent="transition/THECrank" unique_id=954224421]
+position = Vector2(-26.666485, 660.0001)
+scale = Vector2(80.60495, 80.60495)
+texture = SubResource("GradientTexture2D_2bmc1")
+texture_scale = 1.46
+
+[node name="Level_Number" type="Label" parent="transition" unique_id=162380185]
+visible = false
+layout_mode = 0
+offset_left = 6.3688965
+offset_top = 636.8976
+offset_right = 3358.115
+offset_bottom = 1182.8977
+theme_override_fonts/font = ExtResource("21_60dbd")
+theme_override_font_sizes/font_size = 400
+text = "3"
+horizontal_alignment = 1
+
+[node name="Backgroyun" type="Sprite2D" parent="." unique_id=1894892579]
+modulate = Color(2.8785744, 2.8785744, 2.8785744, 1)
+z_index = -30
+material = ExtResource("6_ucypc")
+position = Vector2(1132, 59.49994)
+scale = Vector2(0.58935547, 0.45735675)
+texture = ExtResource("22_2s1bq")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=831260586]
+color = Color(0.5251013, 0.5251013, 0.5251013, 1)
+
+[node name="Flashlight" type="PointLight2D" parent="." unique_id=911751739]
+position = Vector2(570, 138)
+scale = Vector2(13.990091, 13.990091)
+energy = 0.89
+texture = SubResource("GradientTexture2D_sx5s1")
+texture_scale = 1.46
+script = ExtResource("23_nf4a6")
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="." unique_id=961106331]
+material = ExtResource("6_ucypc")
+offset_left = 452.00003
+offset_top = -420.00006
+offset_right = 2614.0
+offset_bottom = -220.00006
+rotation = 0.07424909
+theme_override_fonts/font = ExtResource("21_60dbd")
+theme_override_font_sizes/font_size = 150
+text = "3.Out of my way"
+
+[node name="XModule" type="Sprite2D" parent="." unique_id=1713588545 node_paths=PackedStringArray("connector", "wire")]
+self_modulate = Color(0.5729883, 0.5729883, 0.5729883, 1)
+material = SubResource("ShaderMaterial_obmqa")
+position = Vector2(1167, 582)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("24_xqd2b")
+script = ExtResource("25_xmylu")
+connector = NodePath("Connector")
+wire = NodePath("Connector/Line2D")
+amplitude = 215
+type = "x_pos"
+
+[node name="Crank" type="Sprite2D" parent="XModule" unique_id=94923442]
+use_parent_material = true
+position = Vector2(0, 40)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("26_olkuc")
+
+[node name="Button" type="Button" parent="XModule/Crank" unique_id=2025381758]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = -583.3334
+offset_top = -599.99994
+offset_right = 583.3336
+offset_bottom = 616.66656
+
+[node name="Left" type="Node2D" parent="XModule" unique_id=111862433]
+position = Vector2(-399.99997, 40)
+
+[node name="Right" type="Node2D" parent="XModule" unique_id=1942848208]
+position = Vector2(400, 40)
+
+[node name="line" type="Line2D" parent="XModule" unique_id=403799394]
+visible = false
+position = Vector2(-7.6293945e-06, 0)
+scale = Vector2(0.9999999, 0.9999999)
+points = PackedVector2Array(925.5382, -183.74756, 0, 0)
+width = 100.0
+width_curve = SubResource("Curve_uqens")
+gradient = ExtResource("27_lij51")
+
+[node name="Connector" parent="XModule" unique_id=405840664 instance=ExtResource("28_kprv3")]
+use_parent_material = true
+offset_left = -99.99997
+offset_top = 225.00006
+offset_right = 115.448425
+offset_bottom = 435.00006
+
+[node name="Line2D" parent="XModule/Connector" index="0" unique_id=326680147]
+position = Vector2(140, 130)
+points = PackedVector2Array(-6.0000305, -7, 7.9999695, -7)
+width = 70.0
+
+[node name="YModule" type="Sprite2D" parent="." unique_id=380808253 node_paths=PackedStringArray("connector", "wire")]
+self_modulate = Color(0.5729883, 0.5729883, 0.5729883, 1)
+material = SubResource("ShaderMaterial_y8owx")
+position = Vector2(923, 524.00006)
+rotation = 1.5707964
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("24_xqd2b")
+script = ExtResource("29_5hayp")
+connector = NodePath("Connector")
+wire = NodePath("Connector/Line2D")
+amplitude = 150
+movespeed = 25
+type = "y_pos"
+
+[node name="Crank" type="Sprite2D" parent="YModule" unique_id=1414502867]
+use_parent_material = true
+position = Vector2(0, 70)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("26_olkuc")
+flip_v = true
+
+[node name="Button" type="Button" parent="YModule/Crank" unique_id=1896344386]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = -583.33325
+offset_top = -583.3333
+offset_right = 562.9055
+offset_bottom = 556.50165
+
+[node name="Up" type="Node2D" parent="YModule" unique_id=1745865754]
+position = Vector2(-400, 70)
+
+[node name="Down" type="Node2D" parent="YModule" unique_id=1284347428]
+position = Vector2(400, 70)
+
+[node name="line" type="Line2D" parent="YModule" unique_id=905908733]
+visible = false
+position = Vector2(-7.6293945e-06, 0)
+scale = Vector2(0.9999999, 0.9999999)
+points = PackedVector2Array(925.5382, -183.74756, 0, 0)
+width = 100.0
+width_curve = SubResource("Curve_j14tx")
+gradient = ExtResource("27_lij51")
+
+[node name="Connector" parent="YModule" unique_id=1609008655 instance=ExtResource("28_kprv3")]
+use_parent_material = true
+offset_left = -95.00006
+offset_top = -159.99994
+offset_right = 116.876114
+offset_bottom = 45.0
+rotation = -1.5707964
+
+[node name="Line2D" parent="YModule/Connector" index="0" unique_id=326680147]
+points = PackedVector2Array(19, 19, 36, 18)
+width = 70.0
+
+[connection signal="body_entered" from="Saw/Saw/Area2D" to="Saw/Saw" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Exit/Exit/Area2D" to="Exit/Exit" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="KillBox2/Killbox/Area2D" to="KillBox2/Killbox" method="_on_area_2d_body_entered"]
+[connection signal="pressed" from="List/Button" to="List" method="_on_button_pressed"]
+[connection signal="button_down" from="XModule/Crank/Button" to="XModule" method="_on_button_button_down"]
+[connection signal="button_up" from="XModule/Crank/Button" to="XModule" method="_on_button_button_up"]
+[connection signal="button_down" from="YModule/Crank/Button" to="YModule" method="_on_button_button_down"]
+[connection signal="button_up" from="YModule/Crank/Button" to="YModule" method="_on_button_button_up"]
+
+[editable path="XModule/Connector"]
+[editable path="YModule/Connector"]

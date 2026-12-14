@@ -1,0 +1,29 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://d2gtoqr8yk21l"]
+
+[sub_resource type="Shader" id="Shader_obmqa"]
+code = "shader_type canvas_item;
+
+uniform sampler2D noise_tex : repeat_enable;
+uniform float strength : hint_range(0.0, 0.1) = 0.001;
+uniform float fps : hint_range(1.0, 30.0) = 8.0;
+uniform float scale : hint_range(0.1, 10.0) = 3;
+
+void fragment() {
+	float stepped_time = floor(TIME * fps) / fps;
+	vec2 noise_uv = UV * scale + vec2(stepped_time * 1.37, stepped_time * 2.13);
+	vec2 offset = texture(noise_tex, noise_uv).rg - 0.5;
+	COLOR *= texture(TEXTURE, UV + offset * strength);
+}
+"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_j14tx"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_knmng"]
+noise = SubResource("FastNoiseLite_j14tx")
+
+[resource]
+shader = SubResource("Shader_obmqa")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_knmng")
+shader_parameter/strength = 0.02800000133
+shader_parameter/fps = 8.0000003325
+shader_parameter/scale = 0.52000002144012

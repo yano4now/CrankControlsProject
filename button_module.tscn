@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://bmiqrl2tyswg5"]
+
+[ext_resource type="Material" uid="uid://d2gtoqr8yk21l" path="res://ClayMaterial.tres" id="1_7c5j8"]
+[ext_resource type="Texture2D" uid="uid://bdeor0xnq0kcg" path="res://Sprites/crank.png" id="2_qtaal"]
+[ext_resource type="Script" uid="uid://bdsxegbou04jr" path="res://button_module.gd" id="2_u0k18"]
+[ext_resource type="PackedScene" uid="uid://bicf4uv3v2f0n" path="res://connector.tscn" id="3_u0k18"]
+[ext_resource type="Texture2D" uid="uid://b4js8nw8lpddm" path="res://Sprites/buttonpiece.png" id="4_vu7kx"]
+
+[sub_resource type="Animation" id="Animation_jvysm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_3iu0a"]
+resource_name = "click"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26666665),
+"transitions": PackedFloat32Array(2.2191396, 1),
+"update": 0,
+"values": [Color(5.58108, 5.58108, 5.58108, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_q0md0"]
+_data = {
+&"RESET": SubResource("Animation_jvysm"),
+&"click": SubResource("Animation_3iu0a")
+}
+
+[node name="ButtonModule" type="Sprite2D" unique_id=1366858988 node_paths=PackedStringArray("connector", "wire")]
+material = ExtResource("1_7c5j8")
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_qtaal")
+script = ExtResource("2_u0k18")
+connector = NodePath("Connector")
+wire = NodePath("Connector/Line2D")
+type = "button"
+
+[node name="Button" type="Sprite2D" parent="." unique_id=119315129]
+self_modulate = Color(5.58108, 5.58108, 5.58108, 1)
+use_parent_material = true
+texture = ExtResource("4_vu7kx")
+
+[node name="Button" type="Button" parent="Button" unique_id=2108510836]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = -539.9994
+offset_top = -493.3334
+offset_right = 520.0006
+offset_bottom = 506.6666
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Button" unique_id=1653968659]
+libraries/ = SubResource("AnimationLibrary_q0md0")
+
+[node name="Up" type="Node2D" parent="." unique_id=2074223951]
+position = Vector2(0, -40)
+
+[node name="Down" type="Node2D" parent="." unique_id=1092302344]
+position = Vector2(0, 40)
+
+[node name="Connector" parent="." unique_id=405840664 instance=ExtResource("3_u0k18")]
+use_parent_material = true
+offset_left = 620.0003
+offset_top = -133.33337
+offset_right = 913.3338
+offset_bottom = 159.99988
+
+[node name="Line2D" parent="Connector" index="0" unique_id=326680147]
+position = Vector2(140.00002, 133.33333)
+points = PackedVector2Array(4, 2.666687, 9.333374, 2.666687)
+width = 70.0
+
+[connection signal="pressed" from="Button/Button" to="." method="_on_button_pressed"]
+
+[editable path="Connector"]

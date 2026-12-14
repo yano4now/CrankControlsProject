@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://cdu7f6drrcywp"]
+
+[ext_resource type="Texture2D" uid="uid://b7y7sbv8bavxs" path="res://Sprites/horizontalmodule.png" id="1_scqdu"]
+[ext_resource type="Script" uid="uid://b8pq0yx371sts" path="res://y_module.gd" id="2_1j040"]
+[ext_resource type="PackedScene" uid="uid://bicf4uv3v2f0n" path="res://connector.tscn" id="3_1j040"]
+[ext_resource type="Texture2D" uid="uid://bdovj2fml6i1b" path="res://Sprites/slider.png" id="3_renue"]
+[ext_resource type="Gradient" uid="uid://dak88j6ekx0ye" path="res://bolotni_gradient.tres" id="4_q3vpj"]
+
+[sub_resource type="Shader" id="Shader_q0md0"]
+code = "shader_type canvas_item;
+
+uniform sampler2D noise_tex : repeat_enable;
+uniform float strength : hint_range(0.0, 0.1) = 0.001;
+uniform float fps : hint_range(1.0, 30.0) = 8.0;
+uniform float scale : hint_range(0.1, 10.0) = 3;
+
+void fragment() {
+	float stepped_time = floor(TIME * fps) / fps;
+	vec2 noise_uv = UV * scale + vec2(stepped_time * 1.37, stepped_time * 2.13);
+	vec2 offset = texture(noise_tex, noise_uv).rg - 0.5;
+	COLOR *= texture(TEXTURE, UV + offset * strength);
+}
+"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_j14tx"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_knmng"]
+noise = SubResource("FastNoiseLite_j14tx")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y8owx"]
+shader = SubResource("Shader_q0md0")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_knmng")
+shader_parameter/strength = 0.0490000023275
+shader_parameter/fps = 8.0000003325
+shader_parameter/scale = 0.95000004186512
+
+[sub_resource type="Curve" id="Curve_j14tx"]
+_data = [Vector2(0.4226804, 1), 0.0, 0.0, 0, 0, Vector2(0.6340207, 0.5617978), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="YModule" type="Sprite2D" unique_id=380808253 node_paths=PackedStringArray("connector", "wire")]
+self_modulate = Color(0.5729883, 0.5729883, 0.5729883, 1)
+material = SubResource("ShaderMaterial_y8owx")
+rotation = 1.5707964
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_scqdu")
+script = ExtResource("2_1j040")
+connector = NodePath("Connector")
+wire = NodePath("Connector/Line2D")
+amplitude = 150
+type = "y_pos"
+
+[node name="Crank" type="Sprite2D" parent="." unique_id=1414502867]
+use_parent_material = true
+position = Vector2(0, 70)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3_renue")
+flip_v = true
+
+[node name="Button" type="Button" parent="Crank" unique_id=1896344386]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = -583.33325
+offset_top = -583.3333
+offset_right = 562.9055
+offset_bottom = 556.50165
+
+[node name="Up" type="Node2D" parent="." unique_id=1745865754]
+position = Vector2(-400, 70)
+
+[node name="Down" type="Node2D" parent="." unique_id=1284347428]
+position = Vector2(400, 70)
+
+[node name="line" type="Line2D" parent="." unique_id=905908733]
+visible = false
+position = Vector2(-7.6293945e-06, 0)
+scale = Vector2(0.9999999, 0.9999999)
+points = PackedVector2Array(925.5382, -183.74756, 0, 0)
+width = 100.0
+width_curve = SubResource("Curve_j14tx")
+gradient = ExtResource("4_q3vpj")
+
+[node name="Connector" parent="." unique_id=405840664 instance=ExtResource("3_1j040")]
+use_parent_material = true
+offset_left = -95.00006
+offset_top = -159.99994
+offset_right = 116.876114
+offset_bottom = 45.0
+rotation = -1.5707964
+
+[node name="Line2D" parent="Connector" index="0" unique_id=326680147]
+points = PackedVector2Array(19, 19, 36, 18)
+width = 70.0
+
+[connection signal="button_down" from="Crank/Button" to="." method="_on_button_button_down"]
+[connection signal="button_up" from="Crank/Button" to="." method="_on_button_button_up"]
+
+[editable path="Connector"]

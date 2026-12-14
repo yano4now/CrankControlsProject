@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://c8pai3ui1xsbh"]
+
+[ext_resource type="Script" uid="uid://bdudx3kigye86" path="res://killbox.gd" id="1_wyvvk"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8y2k3"]
+friction = 0.3
+absorbent = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bk8nm"]
+size = Vector2(157, 92.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6fhyq"]
+size = Vector2(72, 52)
+
+[node name="KillBox" type="Node2D" unique_id=1507752555]
+
+[node name="Killbox" type="RigidBody2D" parent="." unique_id=1038456964]
+input_pickable = true
+mass = 1000.0
+physics_material_override = SubResource("PhysicsMaterial_8y2k3")
+gravity_scale = 0.0
+linear_damp = 15.0
+constant_torque = 35.0
+script = ExtResource("1_wyvvk")
+type = "killbox"
+
+[node name="Area2D" type="Area2D" parent="Killbox" unique_id=1500195359]
+
+[node name="hurt" type="CollisionShape2D" parent="Killbox/Area2D" unique_id=559956954]
+shape = SubResource("RectangleShape2D_bk8nm")
+debug_color = Color(0.943194, 9.048581e-06, 0.6049667, 0.41960785)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killbox" unique_id=630309644]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_6fhyq")
+
+[connection signal="body_entered" from="Killbox/Area2D" to="Killbox" method="_on_area_2d_body_entered"]

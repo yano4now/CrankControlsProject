@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bicf4uv3v2f0n"]
+
+[ext_resource type="Script" uid="uid://c0ygsp5evf3hb" path="res://button.gd" id="1_44vmi"]
+[ext_resource type="Texture2D" uid="uid://dmf0tnphu5pxr" path="res://Sprites/conn1.png" id="1_ahij7"]
+[ext_resource type="Script" uid="uid://b1wwsuea784tl" path="res://line_2d.gd" id="1_x0e6h"]
+[ext_resource type="Texture2D" uid="uid://r88msvlacmgd" path="res://Sprites/wires.png" id="2_686n5"]
+[ext_resource type="Texture2D" uid="uid://b4t4g2kav885t" path="res://Sprites/conn2.png" id="2_s11ij"]
+[ext_resource type="Material" uid="uid://d2gtoqr8yk21l" path="res://ClayMaterial.tres" id="4_s11ij"]
+
+[sub_resource type="Curve" id="Curve_44vmi"]
+_data = [Vector2(0.020618558, 1), 0.0, 0.0, 0, 1, Vector2(1, 1), 0.0, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_5ni4q"]
+offsets = PackedFloat32Array(0, 0.54, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.5254902, 0.5254902, 0.5254902, 0, 1, 1, 1, 1)
+
+[node name="Connector" type="TextureButton" unique_id=405840664]
+z_index = 25
+z_as_relative = false
+offset_left = -23.0
+offset_top = -23.0
+offset_right = 25.0
+offset_bottom = 25.0
+texture_normal = ExtResource("1_ahij7")
+texture_hover = ExtResource("2_s11ij")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("1_44vmi")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=326680147]
+visible = false
+z_index = 21
+texture_repeat = 3
+material = ExtResource("4_s11ij")
+position = Vector2(5, 5.0000014)
+scale = Vector2(5, 5)
+points = PackedVector2Array(3.6, 3.5999994, 8.4, 3.1999993)
+width = 15.0
+width_curve = SubResource("Curve_44vmi")
+gradient = SubResource("Gradient_5ni4q")
+texture = ExtResource("2_686n5")
+texture_mode = 1
+round_precision = 6
+script = ExtResource("1_x0e6h")

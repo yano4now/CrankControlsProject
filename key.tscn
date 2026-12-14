@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://d35tyhbnu7y2p"]
+
+[ext_resource type="Script" uid="uid://dyk6ftnqkmpft" path="res://key.gd" id="1_krfvd"]
+[ext_resource type="Material" uid="uid://d2gtoqr8yk21l" path="res://ClayMaterial.tres" id="2_d8y70"]
+[ext_resource type="Texture2D" uid="uid://dxnch8i87ex2d" path="res://Sprites/key.png" id="3_k4l57"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8y2k3"]
+friction = 0.3
+absorbent = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bjtid"]
+size = Vector2(84.5, 61.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h681u"]
+size = Vector2(72, 30)
+
+[node name="Key" type="Node2D" unique_id=1011651795]
+
+[node name="Key" type="RigidBody2D" parent="." unique_id=744241003 groups=["key"]]
+input_pickable = true
+mass = 0.01
+physics_material_override = SubResource("PhysicsMaterial_8y2k3")
+gravity_scale = 0.0
+linear_damp = 15.0
+script = ExtResource("1_krfvd")
+type = "key"
+
+[node name="Area2D" type="Area2D" parent="Key" unique_id=785662412]
+
+[node name="collect" type="CollisionShape2D" parent="Key/Area2D" unique_id=847090282]
+shape = SubResource("RectangleShape2D_bjtid")
+debug_color = Color(0.702846, 0.49240267, 0, 0.41960785)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Key" unique_id=882800676]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_h681u")
+
+[node name="Sprite2D" type="Sprite2D" parent="Key" unique_id=1755484409]
+material = ExtResource("2_d8y70")
+position = Vector2(-3.0000124, 2.9999967)
+scale = Vector2(0.08472221, 0.08472221)
+texture = ExtResource("3_k4l57")
+
+[connection signal="body_entered" from="Key/Area2D" to="Key" method="_on_area_2d_body_entered"]

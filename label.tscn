@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://b1wfa18wxbk1k"]
+
+[ext_resource type="FontFile" uid="uid://dg8r7vn4wfn5q" path="res://PlastilineCat_2026-12-13_1235-Liga-Regular.ttf" id="1_02dvo"]
+[ext_resource type="Texture2D" uid="uid://dmf0tnphu5pxr" path="res://Sprites/conn1.png" id="1_i3osk"]
+[ext_resource type="Material" uid="uid://d2gtoqr8yk21l" path="res://ClayMaterial.tres" id="1_xkqyu"]
+[ext_resource type="Texture2D" uid="uid://b4t4g2kav885t" path="res://Sprites/conn2.png" id="2_02dvo"]
+[ext_resource type="Script" uid="uid://c0ygsp5evf3hb" path="res://button.gd" id="2_06tve"]
+
+[node name="Label" type="Label" unique_id=62668033]
+z_index = 4
+material = ExtResource("1_xkqyu")
+offset_left = 48.0
+offset_top = 3.0
+offset_right = 169.0
+offset_bottom = 31.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_02dvo")
+theme_override_font_sizes/font_size = 27
+text = "Platform"
+
+[node name="Button" type="TextureButton" parent="." unique_id=145090340]
+material = ExtResource("1_xkqyu")
+layout_mode = 0
+offset_left = -42.0
+offset_top = -3.0
+offset_right = -7.0
+offset_bottom = 32.0
+pivot_offset = Vector2(16, 16)
+texture_normal = ExtResource("1_i3osk")
+texture_hover = ExtResource("2_02dvo")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("2_06tve")
+
+[node name="node" type="Node2D" parent="Button" unique_id=2121231947]
+position = Vector2(18, 16)

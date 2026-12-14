@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://1l75yc1q0qox"]
+
+[ext_resource type="Script" uid="uid://bdudx3kigye86" path="res://killbox.gd" id="1_ddabk"]
+[ext_resource type="Texture2D" uid="uid://c7eftvi1p03cr" path="res://Sprites/saws.png" id="2_m2ud2"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_h3f5w"]
+friction = 0.3
+absorbent = true
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lkt3b"]
+radius = 90.04999
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5ni4q"]
+radius = 65.192024
+
+[sub_resource type="Shader" id="Shader_sx5s1"]
+code = "shader_type canvas_item;
+
+uniform sampler2D noise_tex : repeat_enable;
+uniform float strength : hint_range(0.0, 0.1) = 0.001;
+uniform float fps : hint_range(1.0, 30.0) = 8.0;
+uniform float scale : hint_range(0.1, 10.0) = 3;
+
+void fragment() {
+	float stepped_time = floor(TIME * fps) / fps;
+	vec2 noise_uv = UV * scale + vec2(stepped_time * 1.37, stepped_time * 2.13);
+	vec2 offset = texture(noise_tex, noise_uv).rg - 0.5;
+	
+	COLOR = texture(TEXTURE, UV + offset * strength);
+}
+"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_j14tx"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_knmng"]
+noise = SubResource("FastNoiseLite_j14tx")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_knmng"]
+shader = SubResource("Shader_sx5s1")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_knmng")
+shader_parameter/strength = 0.0190000009025
+shader_parameter/fps = 8.0000003325
+shader_parameter/scale = 1.4930000676576198
+
+[sub_resource type="Animation" id="Animation_knmng"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_sx5s1"]
+resource_name = "spin"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(0.36602154, 4.594793, 0.36602154),
+"update": 0,
+"values": [0.0, 3.141592653589793, 6.283185307179586]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lkt3b"]
+_data = {
+&"RESET": SubResource("Animation_knmng"),
+&"spin": SubResource("Animation_sx5s1")
+}
+
+[node name="Saw" type="Node2D" unique_id=161230404]
+
+[node name="Saw" type="RigidBody2D" parent="." unique_id=1128415431]
+input_pickable = true
+mass = 1000.0
+physics_material_override = SubResource("PhysicsMaterial_h3f5w")
+gravity_scale = 0.0
+linear_damp = 15.0
+script = ExtResource("1_ddabk")
+type = "killbox"
+
+[node name="Area2D" type="Area2D" parent="Saw" unique_id=439651770]
+
+[node name="hurt" type="CollisionShape2D" parent="Saw/Area2D" unique_id=604404917]
+shape = SubResource("CircleShape2D_lkt3b")
+debug_color = Color(0.943194, 9.048581e-06, 0.6049667, 0.41960785)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Saw" unique_id=651543415]
+z_index = 1
+shape = SubResource("CircleShape2D_5ni4q")
+
+[node name="Sprite2D" type="Sprite2D" parent="Saw" unique_id=1593321025]
+material = SubResource("ShaderMaterial_knmng")
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_m2ud2")
+offset = Vector2(0, 10)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Saw/Sprite2D" unique_id=36067765]
+libraries/ = SubResource("AnimationLibrary_lkt3b")
+autoplay = &"spin"
+speed_scale = 2.0
+
+[connection signal="body_entered" from="Saw/Area2D" to="Saw" method="_on_area_2d_body_entered"]

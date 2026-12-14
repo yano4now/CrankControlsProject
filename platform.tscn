@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://npdmns56xek5"]
+
+[ext_resource type="Script" uid="uid://cnh7rnk36kreu" path="res://platform.gd" id="1_c1gtx"]
+[ext_resource type="Material" uid="uid://d2gtoqr8yk21l" path="res://ClayMaterial.tres" id="2_ry5bi"]
+[ext_resource type="Texture2D" uid="uid://cjurg3xk22bwc" path="res://Sprites/crate.png" id="3_ph1ng"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8y2k3"]
+friction = 0.3
+absorbent = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b5fbo"]
+size = Vector2(411, 74.5)
+
+[sub_resource type="Gradient" id="Gradient_sx5s1"]
+offsets = PackedFloat32Array(0, 0.49358973, 1)
+colors = PackedColorArray(0.50140655, 0.5014065, 0.5014065, 1, 1, 1, 1, 1, 0.5019608, 0.5019608, 0.5019608, 1)
+
+[node name="Platform_Origin" type="Node2D" unique_id=1532684786]
+
+[node name="Platform" type="RigidBody2D" parent="." unique_id=29456076]
+input_pickable = true
+mass = 1000.0
+physics_material_override = SubResource("PhysicsMaterial_8y2k3")
+gravity_scale = 0.0
+contact_monitor = true
+max_contacts_reported = 2
+linear_damp = 15.0
+angular_damp = 15.0
+script = ExtResource("1_c1gtx")
+type = "platform"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform" unique_id=738707922]
+shape = SubResource("RectangleShape2D_b5fbo")
+
+[node name="Crates" type="Line2D" parent="Platform" unique_id=1545570378]
+z_index = 10
+z_as_relative = false
+texture_repeat = 3
+material = ExtResource("2_ry5bi")
+position = Vector2(445, -11)
+points = PackedVector2Array(-648, 7, -435, 17, -242, 10)
+width = 110.0
+gradient = SubResource("Gradient_sx5s1")
+texture = ExtResource("3_ph1ng")
+texture_mode = 1
+joint_mode = 1

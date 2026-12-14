@@ -1,0 +1,579 @@
+[gd_scene format=3 uid="uid://357bpucnq0o1"]
+
+[ext_resource type="Script" uid="uid://c8gvjbbegas3r" path="res://player.gd" id="1_bjtid"]
+[ext_resource type="Texture2D" uid="uid://iuu0ir8k7yc6" path="res://icon.svg" id="1_vo8sw"]
+[ext_resource type="Texture2D" uid="uid://cbtpf8afmk8iw" path="res://Sprites/mainchar.png" id="2_3c612"]
+[ext_resource type="Script" uid="uid://dyg584pi4uuay" path="res://rotation_module.gd" id="4_tprrn"]
+[ext_resource type="Script" uid="uid://dmulht15ayqa4" path="res://line.gd" id="5_oy8qm"]
+[ext_resource type="PackedScene" uid="uid://bicf4uv3v2f0n" path="res://connector.tscn" id="6_80ko1"]
+[ext_resource type="Script" uid="uid://bdudx3kigye86" path="res://killbox.gd" id="7_1hs15"]
+[ext_resource type="Script" uid="uid://xl6e55ivrxpe" path="res://list.gd" id="7_8y2k3"]
+[ext_resource type="Script" uid="uid://cnh7rnk36kreu" path="res://platform.gd" id="7_bjtid"]
+[ext_resource type="Script" uid="uid://bcinwosi6lv54" path="res://x_module.gd" id="7_sw1xi"]
+[ext_resource type="Script" uid="uid://b8pq0yx371sts" path="res://y_module.gd" id="8_kea01"]
+[ext_resource type="Script" uid="uid://bdsxegbou04jr" path="res://button_module.gd" id="9_28e6d"]
+[ext_resource type="Script" uid="uid://dyk6ftnqkmpft" path="res://key.gd" id="10_bjtid"]
+[ext_resource type="Script" uid="uid://bppvn66ldlyb6" path="res://messages.gd" id="11_h3f5w"]
+[ext_resource type="Material" uid="uid://d2gtoqr8yk21l" path="res://ClayMaterial.tres" id="12_h681u"]
+[ext_resource type="Script" uid="uid://chr8a0k41o31g" path="res://exit.gd" id="12_tprrn"]
+[ext_resource type="Texture2D" uid="uid://duwtbdhrpirgg" path="res://papekra.png" id="12_vm637"]
+[ext_resource type="Texture2D" uid="uid://42q7cmknvc2d" path="res://Sprites/thedoor.png" id="13_oy8qm"]
+
+[sub_resource type="Shader" id="Shader_67dyb"]
+code = "shader_type canvas_item;
+
+uniform sampler2D noise_tex : repeat_enable;
+uniform float strength : hint_range(0.0, 0.1) = 0.001;
+uniform float fps : hint_range(1.0, 30.0) = 8.0;
+uniform float scale : hint_range(0.1, 10.0) = 3;
+
+void fragment() {
+	float stepped_time = floor(TIME * fps) / fps;
+	vec2 noise_uv = UV * scale + vec2(stepped_time * 1.37, stepped_time * 2.13);
+	vec2 offset = texture(noise_tex, noise_uv).rg - 0.5;
+	
+	COLOR = texture(TEXTURE, UV + offset * strength);
+}
+"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_67dyb"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_67dyb"]
+noise = SubResource("FastNoiseLite_67dyb")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h681u"]
+shader = SubResource("Shader_67dyb")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_67dyb")
+shader_parameter/strength = 0.02000000095
+shader_parameter/fps = 8.0000003325
+shader_parameter/scale = 3.0000001392401203
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3xd07"]
+size = Vector2(249.99998, 223.33331)
+
+[sub_resource type="Curve" id="Curve_1hs15"]
+_data = [Vector2(0.4226804, 1), 0.0, 0.0, 0, 0, Vector2(0.6340207, 0.5617978), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_8y2k3"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Curve" id="Curve_uqens"]
+_data = [Vector2(0.4226804, 1), 0.0, 0.0, 0, 0, Vector2(0.6340207, 0.5617978), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_tcsqq"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Curve" id="Curve_j14tx"]
+_data = [Vector2(0.4226804, 1), 0.0, 0.0, 0, 0, Vector2(0.6340207, 0.5617978), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_knmng"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8y2k3"]
+friction = 0.3
+absorbent = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jq8tk"]
+size = Vector2(500, 47)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h3f5w"]
+size = Vector2(198, 170.5)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_h3f5w"]
+friction = 0.3
+absorbent = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bk8nm"]
+size = Vector2(157, 92.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6fhyq"]
+size = Vector2(72, 52)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_80ko1"]
+friction = 0.3
+absorbent = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_67dyb"]
+size = Vector2(143, 172)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_24kvk"]
+size = Vector2(123, 160)
+
+[sub_resource type="Shader" id="Shader_d0uvg"]
+code = "shader_type canvas_item;
+
+uniform sampler2D noise_tex : repeat_enable;
+uniform float strength : hint_range(0.0, 0.1) = 0.001;
+uniform float fps : hint_range(1.0, 30.0) = 8.0;
+uniform float scale : hint_range(0.1, 10.0) = 3;
+
+void fragment() {
+	float stepped_time = floor(TIME * fps) / fps;
+	vec2 noise_uv = UV * scale + vec2(stepped_time * 1.37, stepped_time * 2.13);
+	vec2 offset = texture(noise_tex, noise_uv).rg - 0.5;
+	
+	COLOR = texture(TEXTURE, UV + offset * strength);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pinn1"]
+shader = SubResource("Shader_d0uvg")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_67dyb")
+shader_parameter/strength = 0.010000000475
+shader_parameter/fps = 8.0000003325
+shader_parameter/scale = 3.0000001392401203
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vm637"]
+size = Vector2(1391, 92.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bjtid"]
+size = Vector2(84.5, 61.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h681u"]
+size = Vector2(72, 52)
+
+[node name="Prototype" type="Node2D" unique_id=1316998944]
+
+[node name="Player_Origin" type="Node2D" parent="." unique_id=1350808051]
+position = Vector2(413, 170)
+
+[node name="player" type="RigidBody2D" parent="Player_Origin" unique_id=1727898425 groups=["player"]]
+input_pickable = true
+gravity_scale = 2.0
+can_sleep = false
+linear_damp = 2.029
+script = ExtResource("1_bjtid")
+torque_mult = 4
+banlist = Array[String](["Horizontal Module", "Vertical Module"])
+
+[node name="Sprite2D" type="Sprite2D" parent="Player_Origin/player" unique_id=1296096995]
+material = SubResource("ShaderMaterial_h681u")
+scale = Vector2(0.03219401, 0.03219401)
+texture = ExtResource("2_3c612")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player_Origin/player" unique_id=797548550]
+position = Vector2(-0.49999905, -8.5)
+scale = Vector2(0.3, 0.3)
+shape = SubResource("RectangleShape2D_3xd07")
+
+[node name="RotationModule" type="Sprite2D" parent="." unique_id=502223220 node_paths=PackedStringArray("connector", "wire")]
+self_modulate = Color(0.4745098, 0.4745098, 0.4745098, 0.6627451)
+position = Vector2(179, 518)
+scale = Vector2(1.7617189, 1.7617189)
+texture = ExtResource("1_vo8sw")
+script = ExtResource("4_tprrn")
+connector = NodePath("Connector")
+wire = NodePath("Connector/Line2D")
+movespeed = 4
+
+[node name="line" type="Line2D" parent="RotationModule" unique_id=1384159622]
+visible = false
+position = Vector2(-7.6293945e-06, 0)
+scale = Vector2(0.9999999, 0.9999999)
+points = PackedVector2Array(925.5382, -183.74756, 0, 0)
+width_curve = SubResource("Curve_1hs15")
+gradient = SubResource("Gradient_8y2k3")
+script = ExtResource("5_oy8qm")
+
+[node name="Crank" type="Sprite2D" parent="RotationModule" unique_id=1003982397]
+position = Vector2(0, 2.2705035)
+scale = Vector2(0.14190686, 0.5210642)
+texture = ExtResource("1_vo8sw")
+offset = Vector2(0, -60)
+
+[node name="UpperKnob" type="Sprite2D" parent="RotationModule/Crank" unique_id=1392438245]
+position = Vector2(8, -113.29361)
+scale = Vector2(1.2187504, 0.32014325)
+texture = ExtResource("1_vo8sw")
+
+[node name="Button" type="Button" parent="RotationModule/Crank" unique_id=837698527]
+offset_left = -80.0
+offset_top = -138.34897
+offset_right = 96.30759
+offset_bottom = -89.32767
+
+[node name="Label" type="Label" parent="RotationModule" unique_id=2005678326]
+offset_left = -61.303764
+offset_top = -88.54988
+offset_right = -21.303764
+offset_bottom = -65.54988
+text = "145"
+
+[node name="Connector" parent="RotationModule" unique_id=1983485019 instance=ExtResource("6_80ko1")]
+offset_left = 69.81818
+offset_top = -18.731705
+offset_right = 93.09091
+offset_bottom = 23.840347
+
+[node name="XModule" type="Sprite2D" parent="." unique_id=1038879713 node_paths=PackedStringArray("connector", "wire")]
+self_modulate = Color(0.23921569, 0.23921569, 0.23921569, 0.6313726)
+position = Vector2(191, 313)
+texture = ExtResource("1_vo8sw")
+script = ExtResource("7_sw1xi")
+connector = NodePath("Connector")
+wire = NodePath("Connector/Line2D")
+amplitude = 100
+type = "x_pos"
+
+[node name="Crank" type="Sprite2D" parent="XModule" unique_id=1680612070]
+scale = Vector2(0.3, 1)
+texture = ExtResource("1_vo8sw")
+
+[node name="Button" type="Button" parent="XModule/Crank" unique_id=1057747850]
+offset_left = -70.217155
+offset_top = -69.68888
+offset_right = 67.97712
+offset_bottom = 67.73333
+
+[node name="Left" type="Node2D" parent="XModule" unique_id=2020320336]
+position = Vector2(-40, 0)
+
+[node name="Right" type="Node2D" parent="XModule" unique_id=1440385175]
+position = Vector2(40, 0)
+
+[node name="line" type="Line2D" parent="XModule" unique_id=1140044272]
+visible = false
+position = Vector2(-7.6293945e-06, 0)
+scale = Vector2(0.9999999, 0.9999999)
+points = PackedVector2Array(925.5382, -183.74756, 0, 0)
+width_curve = SubResource("Curve_uqens")
+gradient = SubResource("Gradient_tcsqq")
+
+[node name="Connector" parent="XModule" unique_id=1664981934 instance=ExtResource("6_80ko1")]
+offset_left = 66.32344
+offset_top = -19.911114
+offset_right = 89.596176
+offset_bottom = 22.660938
+
+[node name="YModule" type="Sprite2D" parent="." unique_id=1707976836 node_paths=PackedStringArray("connector", "wire")]
+self_modulate = Color(0.23921569, 0.23921569, 0.23921569, 0.6313726)
+position = Vector2(69, -5)
+texture = ExtResource("1_vo8sw")
+script = ExtResource("8_kea01")
+connector = NodePath("Connector")
+wire = NodePath("Connector/Line2D")
+amplitude = 150
+type = "y_pos"
+
+[node name="Crank" type="Sprite2D" parent="YModule" unique_id=1445149987]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_vo8sw")
+
+[node name="Button" type="Button" parent="YModule/Crank" unique_id=1962609946]
+offset_left = -70.217155
+offset_top = -69.68888
+offset_right = 67.97712
+offset_bottom = 67.73333
+
+[node name="Up" type="Node2D" parent="YModule" unique_id=1342997444]
+position = Vector2(0, -40)
+
+[node name="Down" type="Node2D" parent="YModule" unique_id=1585917702]
+position = Vector2(0, 40)
+
+[node name="line" type="Line2D" parent="YModule" unique_id=903504225]
+visible = false
+position = Vector2(-7.6293945e-06, 0)
+scale = Vector2(0.9999999, 0.9999999)
+points = PackedVector2Array(925.5382, -183.74756, 0, 0)
+width_curve = SubResource("Curve_j14tx")
+gradient = SubResource("Gradient_knmng")
+
+[node name="Connector" parent="YModule" unique_id=1494404497 instance=ExtResource("6_80ko1")]
+offset_left = 69.0
+offset_top = -22.0
+offset_right = 92.272736
+offset_bottom = 20.572052
+
+[node name="ButtonModule" type="Sprite2D" parent="." unique_id=294522514 node_paths=PackedStringArray("connector", "wire")]
+self_modulate = Color(0.23921569, 0.23921569, 0.23921569, 0.6313726)
+position = Vector2(242, 144)
+scale = Vector2(1.2714841, 1.1210938)
+texture = ExtResource("1_vo8sw")
+script = ExtResource("9_28e6d")
+connector = NodePath("Connector")
+wire = NodePath("Connector/Line2D")
+type = "button"
+
+[node name="Button" type="Sprite2D" parent="ButtonModule" unique_id=2111825926]
+texture = ExtResource("1_vo8sw")
+
+[node name="Button" type="Button" parent="ButtonModule/Button" unique_id=1088042606]
+offset_left = -70.217155
+offset_top = -69.68888
+offset_right = 67.97712
+offset_bottom = 67.73333
+
+[node name="Up" type="Node2D" parent="ButtonModule" unique_id=1794889160]
+position = Vector2(0, -40)
+
+[node name="Down" type="Node2D" parent="ButtonModule" unique_id=280195549]
+position = Vector2(0, 40)
+
+[node name="Connector" parent="ButtonModule" unique_id=249879183 instance=ExtResource("6_80ko1")]
+offset_left = 73.92935
+offset_top = -19.623692
+offset_right = 97.20208
+offset_bottom = 22.94836
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=92911808]
+position = Vector2(1146, 35)
+zoom = Vector2(0.5, 0.5)
+
+[node name="Platform_Origin" type="Node2D" parent="." unique_id=904208826]
+position = Vector2(498, 266)
+
+[node name="Platform" type="RigidBody2D" parent="Platform_Origin" unique_id=974121106]
+input_pickable = true
+mass = 1000.0
+physics_material_override = SubResource("PhysicsMaterial_8y2k3")
+gravity_scale = 0.0
+linear_damp = 15.0
+script = ExtResource("7_bjtid")
+type = "platform"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform_Origin/Platform" unique_id=1039951940]
+shape = SubResource("RectangleShape2D_jq8tk")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Platform_Origin/Platform" unique_id=117221977]
+position = Vector2(-101, 126.75)
+shape = SubResource("RectangleShape2D_h3f5w")
+
+[node name="KillBox" type="Node2D" parent="." unique_id=1507752555]
+position = Vector2(611, 154)
+
+[node name="Killbox" type="RigidBody2D" parent="KillBox" unique_id=1038456964]
+input_pickable = true
+mass = 1000.0
+physics_material_override = SubResource("PhysicsMaterial_h3f5w")
+gravity_scale = 0.0
+linear_damp = 15.0
+constant_torque = 35.0
+script = ExtResource("7_1hs15")
+type = "killbox"
+
+[node name="Area2D" type="Area2D" parent="KillBox/Killbox" unique_id=1500195359]
+
+[node name="hurt" type="CollisionShape2D" parent="KillBox/Killbox/Area2D" unique_id=559956954]
+shape = SubResource("RectangleShape2D_bk8nm")
+debug_color = Color(0.943194, 9.048581e-06, 0.6049667, 0.41960785)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillBox/Killbox" unique_id=630309644]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_6fhyq")
+
+[node name="Exit" type="Node2D" parent="." unique_id=1808746497]
+position = Vector2(988, 80)
+
+[node name="Exit" type="RigidBody2D" parent="Exit" unique_id=760751313]
+input_pickable = true
+mass = 1000.0
+physics_material_override = SubResource("PhysicsMaterial_80ko1")
+gravity_scale = 0.0
+linear_damp = 15.0
+constant_torque = 35.0
+script = ExtResource("12_tprrn")
+
+[node name="Area2D" type="Area2D" parent="Exit/Exit" unique_id=1805242119]
+collision_layer = 2
+
+[node name="exit" type="CollisionShape2D" parent="Exit/Exit/Area2D" unique_id=1389504388]
+position = Vector2(0.5, 4)
+shape = SubResource("RectangleShape2D_67dyb")
+debug_color = Color(0.54186034, 0.18562773, 0.0014085945, 0.41960785)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exit/Exit" unique_id=660890782]
+z_index = 1
+position = Vector2(0.5, 3)
+shape = SubResource("RectangleShape2D_24kvk")
+
+[node name="Sprite2D" type="Sprite2D" parent="Exit/Exit" unique_id=554512590]
+material = SubResource("ShaderMaterial_pinn1")
+position = Vector2(-27, 6)
+scale = Vector2(0.06390471, 0.0639047)
+skew = -0.05759597
+texture = ExtResource("13_oy8qm")
+region_enabled = true
+region_rect = Rect2(0, 112.71228, 3308.7664, 2946.0488)
+
+[node name="KillBox2" type="Node2D" parent="." unique_id=1079302034]
+position = Vector2(481, 742)
+
+[node name="Killbox" type="RigidBody2D" parent="KillBox2" unique_id=675172107]
+input_pickable = true
+mass = 1000.0
+physics_material_override = SubResource("PhysicsMaterial_h3f5w")
+gravity_scale = 0.0
+lock_rotation = true
+linear_damp = 15.0
+constant_torque = 35.0
+script = ExtResource("7_1hs15")
+type = "killbox"
+
+[node name="Area2D" type="Area2D" parent="KillBox2/Killbox" unique_id=380636136]
+
+[node name="hurt" type="CollisionShape2D" parent="KillBox2/Killbox/Area2D" unique_id=612265503]
+position = Vector2(83.5, 0)
+shape = SubResource("RectangleShape2D_vm637")
+debug_color = Color(0.943194, 9.048581e-06, 0.6049667, 0.41960785)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillBox2/Killbox" unique_id=431832747]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_6fhyq")
+disabled = true
+
+[node name="List" type="ColorRect" parent="." unique_id=1119190817]
+unique_name_in_owner = true
+self_modulate = Color(1, 1, 1, 0)
+offset_left = 1539.0001
+offset_top = 48.00003
+offset_right = 1784.0001
+offset_bottom = 414.00003
+scale = Vector2(2.4333067, 2.4333067)
+script = ExtResource("7_8y2k3")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="List" unique_id=297033573]
+layout_mode = 0
+offset_left = 6.986328
+offset_top = -2.0548296
+offset_right = 251.98633
+offset_bottom = 363.94516
+
+[node name="Holder" type="Sprite2D" parent="List" unique_id=2105564196]
+self_modulate = Color(18.892157, 18.892157, 0, 0.078431375)
+position = Vector2(-45.206055, 179.591)
+scale = Vector2(0.28253743, 1.8043863)
+texture = ExtResource("1_vo8sw")
+
+[node name="Button" type="Button" parent="List" unique_id=1355082129]
+layout_mode = 0
+offset_left = -64.11038
+offset_top = 60.411606
+offset_right = -25.479828
+offset_bottom = 250.68767
+
+[node name="Cursor" type="Node2D" parent="List" unique_id=171408959]
+position = Vector2(-48.082794, 74.38437)
+
+[node name="where_to_go" type="Node2D" parent="List/Cursor" unique_id=2080713113]
+position = Vector2(53.836, 109.316)
+rotation = -0.45553094
+
+[node name="cosmetic" type="Sprite2D" parent="List/Cursor" unique_id=1310477543]
+self_modulate = Color(18.892157, 18.892157, 0, 1)
+position = Vector2(4.109619, 105.206635)
+scale = Vector2(0.28253746, 1.8043863)
+texture = ExtResource("1_vo8sw")
+
+[node name="Key" type="Node2D" parent="." unique_id=1304321170]
+position = Vector2(482, 78)
+
+[node name="Key" type="RigidBody2D" parent="Key" unique_id=1870278990 groups=["key"]]
+input_pickable = true
+mass = 0.01
+physics_material_override = SubResource("PhysicsMaterial_8y2k3")
+gravity_scale = 0.0
+script = ExtResource("10_bjtid")
+type = "key"
+
+[node name="Area2D" type="Area2D" parent="Key/Key" unique_id=1067941853]
+
+[node name="collect" type="CollisionShape2D" parent="Key/Key/Area2D" unique_id=643036720]
+shape = SubResource("RectangleShape2D_bjtid")
+debug_color = Color(0.702846, 0.49240267, 0, 0.41960785)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Key/Key" unique_id=991672014]
+shape = SubResource("RectangleShape2D_h681u")
+
+[node name="Key2" type="Node2D" parent="." unique_id=743604795]
+position = Vector2(289, 155)
+
+[node name="Key" type="RigidBody2D" parent="Key2" unique_id=1324301541 groups=["key"]]
+input_pickable = true
+mass = 0.01
+physics_material_override = SubResource("PhysicsMaterial_8y2k3")
+gravity_scale = 0.0
+linear_damp = 15.0
+script = ExtResource("10_bjtid")
+type = "key"
+
+[node name="Area2D" type="Area2D" parent="Key2/Key" unique_id=476269702]
+
+[node name="collect" type="CollisionShape2D" parent="Key2/Key/Area2D" unique_id=1246493624]
+shape = SubResource("RectangleShape2D_bjtid")
+debug_color = Color(0.702846, 0.49240267, 0, 0.41960785)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Key2/Key" unique_id=1314037058]
+shape = SubResource("RectangleShape2D_h681u")
+
+[node name="messages" type="VBoxContainer" parent="." unique_id=977587663]
+unique_name_in_owner = true
+offset_left = 187.0
+offset_top = -585.0
+offset_right = 2186.0
+offset_bottom = 126.0
+mouse_filter = 2
+script = ExtResource("11_h3f5w")
+metadata/_edit_use_anchors_ = true
+metadata/_edit_lock_ = true
+
+[node name="Papekra" type="Sprite2D" parent="." unique_id=902752171]
+z_index = -1
+material = ExtResource("12_h681u")
+position = Vector2(1778.5, 133.84375)
+scale = Vector2(0.34650734, 0.4933364)
+texture = ExtResource("12_vm637")
+
+[node name="Papekra2" type="Sprite2D" parent="Papekra" unique_id=621059740]
+material = ExtResource("12_h681u")
+position = Vector2(7.2148542, 2.3437355)
+texture = ExtResource("12_vm637")
+
+[node name="Papekra3" type="Sprite2D" parent="Papekra" unique_id=1841359350]
+z_index = 2
+material = ExtResource("12_h681u")
+position = Vector2(-30.30239, -9.818352)
+texture = ExtResource("12_vm637")
+
+[node name="Papekra4" type="Sprite2D" parent="Papekra" unique_id=355974527]
+z_index = -3
+material = ExtResource("12_h681u")
+texture = ExtResource("12_vm637")
+
+[node name="Papekra5" type="Sprite2D" parent="Papekra" unique_id=1138184139]
+material = ExtResource("12_h681u")
+texture = ExtResource("12_vm637")
+
+[node name="Papekra6" type="Sprite2D" parent="Papekra" unique_id=1623133552]
+z_index = -2
+material = ExtResource("12_h681u")
+position = Vector2(24.530504, 0.31672102)
+texture = ExtResource("12_vm637")
+
+[node name="Papekra7" type="Sprite2D" parent="Papekra" unique_id=372293475]
+material = ExtResource("12_h681u")
+position = Vector2(-44.732098, -11.845366)
+texture = ExtResource("12_vm637")
+
+[connection signal="button_down" from="RotationModule/Crank/Button" to="RotationModule" method="_on_button_button_down"]
+[connection signal="button_up" from="RotationModule/Crank/Button" to="RotationModule" method="_on_button_button_up"]
+[connection signal="pressed" from="RotationModule/Connector" to="RotationModule" method="_on_connector_pressed"]
+[connection signal="button_down" from="XModule/Crank/Button" to="XModule" method="_on_button_button_down"]
+[connection signal="button_up" from="XModule/Crank/Button" to="XModule" method="_on_button_button_up"]
+[connection signal="button_down" from="YModule/Crank/Button" to="YModule" method="_on_button_button_down"]
+[connection signal="button_up" from="YModule/Crank/Button" to="YModule" method="_on_button_button_up"]
+[connection signal="pressed" from="ButtonModule/Button/Button" to="ButtonModule" method="_on_button_pressed"]
+[connection signal="body_entered" from="KillBox/Killbox/Area2D" to="KillBox/Killbox" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Exit/Exit/Area2D" to="Exit/Exit" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="KillBox2/Killbox/Area2D" to="KillBox2/Killbox" method="_on_area_2d_body_entered"]
+[connection signal="pressed" from="List/Button" to="List" method="_on_button_pressed"]
+[connection signal="body_entered" from="Key/Key/Area2D" to="Key/Key" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Key2/Key/Area2D" to="Key2/Key" method="_on_area_2d_body_entered"]
+
+[editable path="RotationModule/Connector"]
+[editable path="XModule/Connector"]
+[editable path="YModule/Connector"]
+[editable path="ButtonModule/Connector"]

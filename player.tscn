@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://cnfecqlbn522e"]
+
+[ext_resource type="Script" uid="uid://c8gvjbbegas3r" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://cbtpf8afmk8iw" path="res://Sprites/mainchar.png" id="2_onrkg"]
+
+[sub_resource type="Shader" id="Shader_67dyb"]
+code = "shader_type canvas_item;
+
+uniform sampler2D noise_tex : repeat_enable;
+uniform float strength : hint_range(0.0, 0.1) = 0.001;
+uniform float fps : hint_range(1.0, 30.0) = 8.0;
+uniform float scale : hint_range(0.1, 10.0) = 3;
+
+void fragment() {
+	float stepped_time = floor(TIME * fps) / fps;
+	vec2 noise_uv = UV * scale + vec2(stepped_time * 1.37, stepped_time * 2.13);
+	vec2 offset = texture(noise_tex, noise_uv).rg - 0.5;
+	
+	COLOR = texture(TEXTURE, UV + offset * strength);
+}
+"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_67dyb"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_67dyb"]
+noise = SubResource("FastNoiseLite_67dyb")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h681u"]
+shader = SubResource("Shader_67dyb")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_67dyb")
+shader_parameter/strength = 0.02000000095
+shader_parameter/fps = 8.0000003325
+shader_parameter/scale = 3.0000001392401203
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3xd07"]
+size = Vector2(249.99998, 223.33331)
+
+[node name="Player_Origin" type="Node2D" unique_id=1350808051]
+
+[node name="player" type="RigidBody2D" parent="." unique_id=1727898425 groups=["player"]]
+input_pickable = true
+can_sleep = false
+linear_damp = 2.029
+script = ExtResource("1_onrkg")
+torque_mult = 4
+banlist = Array[String](["Horizontal Module", "Vertical Module"])
+
+[node name="Sprite2D" type="Sprite2D" parent="player" unique_id=1296096995]
+z_index = 1
+material = SubResource("ShaderMaterial_h681u")
+scale = Vector2(0.03219401, 0.03219401)
+texture = ExtResource("2_onrkg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=797548550]
+position = Vector2(-0.49999905, -8.5)
+scale = Vector2(0.3, 0.3)
+shape = SubResource("RectangleShape2D_3xd07")
